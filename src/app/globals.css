@@ -161,3 +161,7 @@ dt {
 dd {
   margin: 0;
 }
+
+td a {
+  white-space: nowrap;
+}

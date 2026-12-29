@@ -39,7 +39,7 @@ export function addWorkingDays(day: string, count: number): string {
   return result;
 }
 
-// Going on hold does not change the due date (see DECISIONS.md).
+// Going on hold does not change the due date (see README.md).
 export function getDueDate(order: { service: Service; receivedOn: string }): string {
   return addWorkingDays(order.receivedOn, TARGET_DAYS[order.service]);
 }
