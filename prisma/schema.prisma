@@ -1,0 +1,55 @@
+// The database tables, described once. Prisma builds the database
+// and the TypeScript types from this file.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Service {
+  POLICE_CERT
+  APOSTILLE
+  FINGERPRINT
+}
+
+enum Stage {
+  RECEIVED
+  DOCS_CHECKED
+  SUBMITTED
+  ISSUED
+  DELIVERED
+  ON_HOLD
+}
+
+// Dates are stored as text like "2027-01-11". We only care about the day,
+// and this avoids time zones silently moving a date by one.
+model Order {
+  reference    String  @id
+  customerName String
+  email        String
+  service      Service
+  receivedOn   String
+  stage        Stage
+  stageSince   String
+  neededBy     String?
+  heldFrom     Stage?  // the stage to return to when a hold ends
+  holdReason   String?
+
+  history HistoryEvent[]
+}
+
+// One row for every change made in the app.
+model HistoryEvent {
+  id        Int      @id @default(autoincrement())
+  orderRef  String
+  order     Order    @relation(fields: [orderRef], references: [reference])
+  changedBy String
+  fromStage Stage
+  toStage   Stage
+  reason    String?
+  changedAt DateTime // set with now() from src/lib/config.ts
+}
