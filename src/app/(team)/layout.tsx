@@ -11,6 +11,7 @@ export default function TeamLayout({ children }: { children: React.ReactNode }) 
         <strong>PaperTrail</strong>
         <nav>
           <Link href="/">Orders</Link>
+          <Link href="/today">Pick 10 for today</Link>
         </nav>
         <span className="muted">Today: {formatDay(TODAY)}</span>
       </header>

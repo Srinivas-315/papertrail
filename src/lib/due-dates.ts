@@ -56,3 +56,16 @@ export function getUrgency(
   if (dueDate <= addWorkingDays(today, AT_RISK_DAYS)) return "AT_RISK";
   return "ON_TRACK";
 }
+
+// How many working days are left until `day`. Negative means it has passed.
+export function workingDaysUntil(day: string, today: string): number {
+  if (day < today) return 0 - workingDaysUntil(today, day);
+
+  let count = 0;
+  let current = today;
+  while (current < day) {
+    current = nextDay(current);
+    if (isWorkingDay(current)) count++;
+  }
+  return count;
+}
