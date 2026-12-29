@@ -10,6 +10,13 @@ export const STAGE_ORDER: Stage[] = [
   "DELIVERED",
 ];
 
+// Position on the path: 0 is Received, 4 is Delivered. An order on hold keeps
+// the position it had before the hold.
+export function getStep(order: { stage: Stage; heldFrom: Stage | null }): number {
+  const stage = order.stage === "ON_HOLD" ? (order.heldFrom ?? "RECEIVED") : order.stage;
+  return STAGE_ORDER.indexOf(stage);
+}
+
 // The parts of an order that a move can change.
 export type StageState = {
   stage: Stage;

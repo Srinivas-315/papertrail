@@ -15,9 +15,11 @@ export function OrderActions({ reference, stage, heldFrom }: Props) {
   const [reason, setReason] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   async function send(action: "next" | "hold" | "release") {
     setSaving(true);
+    setSaved(false);
     setError("");
     try {
       const response = await fetch(`/api/orders/${reference}/changes`, {
@@ -27,6 +29,7 @@ export function OrderActions({ reference, stage, heldFrom }: Props) {
       });
       if (response.ok) {
         setReason("");
+        setSaved(true);
         router.refresh();
       } else {
         setError((await response.json()).error);
@@ -58,16 +61,22 @@ export function OrderActions({ reference, stage, heldFrom }: Props) {
           <button disabled={saving} onClick={() => send("next")}>
             Move to {STAGE_LABELS[nextStage]}
           </button>
+          <hr />
           <label>
             Reason for hold
             <input value={reason} onChange={(event) => setReason(event.target.value)} />
           </label>
-          <button disabled={saving} onClick={() => send("hold")}>
+          <button className="button-secondary" disabled={saving} onClick={() => send("hold")}>
             Put on hold
           </button>
         </>
       )}
 
+      {saved && (
+        <p className="saved" role="status">
+          Saved
+        </p>
+      )}
       {error && (
         <p className="error" role="alert">
           {error}

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TeamMenu } from "@/components/team-menu";
 import { TODAY } from "@/lib/config";
 import { formatDay } from "@/lib/labels";
 
@@ -8,12 +8,9 @@ export default function TeamLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <header className="top-bar">
-        <strong>PaperTrail</strong>
-        <nav>
-          <Link href="/">Orders</Link>
-          <Link href="/today">Pick 10 for today</Link>
-        </nav>
-        <span className="muted">Today: {formatDay(TODAY)}</span>
+        <strong className="brand">PaperTrail</strong>
+        <TeamMenu />
+        <span className="today">Today: {formatDay(TODAY)}</span>
       </header>
       <main>{children}</main>
     </>

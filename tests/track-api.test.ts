@@ -32,8 +32,10 @@ test("an order on hold does not show the internal reason", async () => {
   expect(Object.keys(body).sort()).toEqual([
     "headline",
     "nextStep",
+    "paused",
     "reference",
     "service",
+    "step",
     "timing",
   ]);
   expect(JSON.stringify(body)).not.toContain("Passport");

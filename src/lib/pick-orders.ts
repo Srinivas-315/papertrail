@@ -1,6 +1,6 @@
 import type { Service, Stage } from "../generated/prisma/client";
 import { getDueDate, workingDaysUntil } from "./due-dates";
-import { STAGE_ORDER } from "./stage-rules";
+import { getStep, STAGE_ORDER } from "./stage-rules";
 
 type PickInput = {
   reference: string;
@@ -25,8 +25,7 @@ function rate<T extends PickInput>(order: T, today: string) {
   const deadline = customerIsFirst ? order.neededBy! : dueDate;
 
   const daysLeft = workingDaysUntil(deadline, today);
-  const currentStage = order.stage === "ON_HOLD" ? (order.heldFrom ?? "RECEIVED") : order.stage;
-  const stepsLeft = STAGE_ORDER.length - 1 - STAGE_ORDER.indexOf(currentStage);
+  const stepsLeft = STAGE_ORDER.length - 1 - getStep(order);
 
   const timing =
     daysLeft < 0

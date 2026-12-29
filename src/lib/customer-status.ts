@@ -2,12 +2,15 @@ import type { Order, Service, Stage } from "../generated/prisma/client";
 import { prisma } from "./db";
 import { getDueDate, getUrgency } from "./due-dates";
 import { formatDay, SERVICE_LABELS } from "./labels";
+import { getStep } from "./stage-rules";
 
 // Everything the customer page may show. Hold reasons, staff names and the
 // words "late" and "at risk" are for the team, so they are left out.
 export type CustomerStatus = {
   reference: string;
   service: string;
+  step: number; // 0 is Received, 4 is Delivered
+  paused: boolean;
   headline: string;
   nextStep: string;
   timing: string;
@@ -46,6 +49,7 @@ type StatusInput = {
   receivedOn: string;
   stage: Stage;
   stageSince: string;
+  heldFrom: Stage | null;
 };
 
 function getTiming(order: StatusInput, today: string): string {
@@ -61,6 +65,8 @@ export function toCustomerStatus(order: StatusInput, today: string): CustomerSta
   return {
     reference: order.reference,
     service: SERVICE_LABELS[order.service],
+    step: getStep(order),
+    paused: order.stage === "ON_HOLD",
     ...MESSAGES[order.stage],
     timing: getTiming(order, today),
   };

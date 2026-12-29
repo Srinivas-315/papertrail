@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { connection } from "next/server";
+import { UrgencyBadge } from "@/components/badge";
 import { TODAY } from "@/lib/config";
 import { SERVICE_LABELS, STAGE_LABELS } from "@/lib/labels";
 import { listOrders } from "@/lib/orders";
@@ -14,10 +15,12 @@ export default async function TodayPage() {
   return (
     <>
       <h1>Work on these first</h1>
-      <p>Orders with the least time left for the steps they still need, most urgent first.</p>
+      <p className="muted">
+        Orders with the least time left for the steps they still need, most urgent first.
+      </p>
 
-      <div className="table-scroll">
-        <table>
+      <div className="panel table-scroll">
+        <table className="pick-table">
           <thead>
             <tr>
               <th>#</th>
@@ -26,19 +29,32 @@ export default async function TodayPage() {
               <th>Service</th>
               <th>Stage</th>
               <th>Why</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
             {picked.map(({ order, why }, index) => (
               <tr key={order.reference}>
-                <td>{index + 1}</td>
+                <td className="rank">{index + 1}</td>
                 <td>
-                  <Link href={`/orders/${order.reference}`}>{order.reference}</Link>
+                  <strong>{order.reference}</strong>
                 </td>
                 <td>{order.customerName}</td>
                 <td>{SERVICE_LABELS[order.service]}</td>
                 <td>{STAGE_LABELS[order.stage]}</td>
-                <td>{why}</td>
+                <td>
+                  <UrgencyBadge urgency={order.urgency} />
+                  <div className="muted">{why}</div>
+                </td>
+                <td>
+                  <Link
+                    className="button button-secondary"
+                    href={`/orders/${order.reference}`}
+                    aria-label={`Open ${order.reference}`}
+                  >
+                    Open
+                  </Link>
+                </td>
               </tr>
             ))}
           </tbody>
