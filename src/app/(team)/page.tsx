@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { UrgencyBadge } from "@/components/badge";
 import { formatDay, SERVICE_LABELS, STAGE_LABELS } from "@/lib/labels";
@@ -67,7 +68,9 @@ export default async function OrdersPage({
               const duplicates = findPossibleDuplicates(order, allOrders);
               return (
                 <tr key={order.reference}>
-                  <td>{order.reference}</td>
+                  <td>
+                    <Link href={`/orders/${order.reference}`}>{order.reference}</Link>
+                  </td>
                   <td>
                     {order.customerName}
                     {duplicates.length > 0 && (
