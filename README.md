@@ -63,7 +63,9 @@ I used spare days because a due date alone is misleading. An order due tomorrow 
 
 ## The tool that was new to me
 
-<!-- TODO: write this yourself. Prisma: how you learned it, and one thing that confused you. -->
+Prisma was new to me. I learned it by going through this project's `schema.prisma` line by line with Claude, and answering questions about it.
+
+The thing that confused me most was the relationship between `Order` and `HistoryEvent`. At first I thought `history` and `order` were real database columns. Then I understood that they are Prisma relation fields that connect the two models. The only real link in the database is the `orderRef` column.
 
 ## How I used AI
 
@@ -71,7 +73,12 @@ I used Claude Code, and it wrote most of the code. I chose the approach with it,
 
 One thing it got wrong: the first version of the history table saved the computer's real date. The app's "today" is 11 January 2027, so new changes would have looked older than the orders. It was changed to use the app's date.
 
-<!-- TODO: write what you checked yourself. -->
+What I checked myself, by using the app:
+
+- The late filter shows the 4 late orders.
+- An order can't be moved without a name. With a name, the move is saved and shows in the history.
+- After I moved PT-1003, the customer page showed the new status. With a wrong email, it showed nothing about the order.
+- I counted the due date of PT-1012 by hand (Friday 8 January), and the app shows the same date.
 
 ## Unfinished, and what I'd do next
 
@@ -80,4 +87,4 @@ One thing it got wrong: the first version of the history table saved the compute
 - **A wrong move can't be undone** in the app.
 - **Next:** a morning job that sends the team the late list, for example with BullMQ.
 
-Time spent: <!-- TODO: your real hours -->
+Time spent: roughly 6 hours.
